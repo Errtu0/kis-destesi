@@ -19,6 +19,7 @@ import { AmbientSnow } from "./AmbientSnow";
 import { SwipeableCardStack, SwipeDirection } from "./SwipeableCardStack";
 import { CompletionScreen } from "./CompletionScreen";
 import { SnowBurstBatch } from "./SnowBurst";
+import { PunishmentModal } from "./PunishmentModal";
 import {
   Volume2,
   VolumeX,
@@ -59,6 +60,7 @@ export const GameExperience: React.FC = () => {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [ambientEnabled, setAmbientEnabled] = useState<boolean>(false);
   const [snowBatches, setSnowBatches] = useState<SnowBurstBatch[]>([]);
+  const [punishmentOpen, setPunishmentOpen] = useState<boolean>(false);
 
   const batchIdRef = useRef<number>(1);
 
@@ -403,7 +405,20 @@ export const GameExperience: React.FC = () => {
       </section>
 
       {/* 4. BOTTOM TACTILE ACTION BUTTONS */}
-      <footer className="relative z-20 w-full max-w-[360px] sm:max-w-[420px] mx-auto px-3 shrink-0 flex flex-col items-center gap-1">
+      <footer className="relative z-20 w-full max-w-[360px] sm:max-w-[420px] mx-auto px-3 shrink-0 flex flex-col items-center gap-1.5">
+        <TactileButton
+          variant="evergreen"
+          size="sm"
+          onClick={() => {
+            soundEngine.playClick();
+            setPunishmentOpen(true);
+          }}
+          aria-label="Ceza Kartı Çek"
+          className="w-full !py-2 !px-3 text-xs sm:text-sm whitespace-nowrap"
+        >
+          <span>🎲 Ceza Kartı Çek</span>
+        </TactileButton>
+
         <div className="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
           <TactileButton
             variant="cream"
@@ -446,6 +461,13 @@ export const GameExperience: React.FC = () => {
           ← Sola kaydır: Geç • Sağa kaydır: Cevapla & Sırayı Devret →
         </p>
       </footer>
+
+      {/* 5. CEZA KARTI DESTESİ MODAL */}
+      <PunishmentModal
+        isOpen={punishmentOpen}
+        activePlayer={activePlayer}
+        onClose={() => setPunishmentOpen(false)}
+      />
     </main>
   );
 };
